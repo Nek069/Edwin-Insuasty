@@ -1,0 +1,141 @@
+:host {
+    display: block;
+    min-height: 100vh;
+}
+
+.registro-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            135deg,
+            #dff7f4 0%,
+            #eef8ff 50%,
+            #d8f0ff 100%
+        );
+}
+
+.background-decoration {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: rgba(20, 184, 166, 0.10);
+    top: -150px;
+    right: -150px;
+}
+
+.registro-card {
+    width: 100%;
+    max-width: 980px;
+    z-index: 2;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo-circle {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(
+            135deg,
+            #0ea5e9,
+            #14b8a6
+        );
+}
+
+.logo-circle i {
+    color: white;
+    font-size: 2rem;
+}
+
+.header h1 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 1.6rem;
+}
+
+.header p {
+    margin-top: 10px;
+    color: #64748b;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.grid-formulario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.dropdown-full,
+.dropdown-full ::ng-deep .p-dropdown {
+    width: 100%;
+}
+
+.password-full,
+.password-full ::ng-deep .p-password,
+.password-full ::ng-deep .p-password-input {
+    width: 100%;
+}
+
+.mensaje-error {
+    margin-bottom: 1rem;
+}
+
+.boton-registrar {
+    width: 100%;
+}
+
+.boton-registrar,
+.boton-registrar ::ng-deep button {
+    background: #0ea5e9;
+    border-color: #0ea5e9;
+}
+
+.boton-volver {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+
+    .registro-container {
+        padding: 16px;
+    }
+
+    .grid-formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 1.3rem;
+    }
+}

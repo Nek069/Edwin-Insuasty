@@ -1,0 +1,280 @@
+<div class="registro-container">
+
+    <div class="background-decoration"></div>
+
+    <p-card class="registro-card">
+
+        <div class="header">
+
+            <div class="logo-circle">
+                <i class="pi pi-user-plus"></i>
+            </div>
+
+            <h1>
+                Sistema de Gestión de Usuarios del Hospital
+            </h1>
+
+            <p>
+                Crear una nueva cuenta
+            </p>
+
+        </div>
+
+        @if (errorServidor) {
+
+            <p-message
+                severity="error"
+                [text]="errorServidor"
+                styleClass="mensaje-error">
+            </p-message>
+
+        }
+
+        <form
+            [formGroup]="formulario"
+            (ngSubmit)="registrar()"
+            class="formulario">
+
+            <div class="grid-formulario">
+
+                <div class="campo">
+
+                    <label>Identificación</label>
+
+                    <input
+                        pInputText
+                        formControlName="identificacion"
+                        maxlength="20"
+                        placeholder="Ingrese la identificación"
+                        (keypress)="soloNumeros($event)"
+                    />
+
+                    @if (
+                        f['identificacion'].touched &&
+                        f['identificacion'].hasError('required')
+                    ) {
+                        <small class="error-texto">
+                            La identificación es obligatoria
+                        </small>
+                    }
+
+                    @if (
+                        f['identificacion'].touched &&
+                        f['identificacion'].hasError('pattern')
+                    ) {
+                        <small class="error-texto">
+                            Solo se permiten números
+                        </small>
+                    }
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Nombre</label>
+
+                    <input
+                        pInputText
+                        formControlName="nombre"
+                        placeholder="Ingrese el nombre"
+                    />
+
+                    @if (
+                        f['nombre'].touched &&
+                        f['nombre'].hasError('required')
+                    ) {
+                        <small class="error-texto">
+                            El nombre es obligatorio
+                        </small>
+                    }
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Apellido</label>
+
+                    <input
+                        pInputText
+                        formControlName="apellido"
+                        placeholder="Ingrese el apellido"
+                    />
+
+                    @if (
+                        f['apellido'].touched &&
+                        f['apellido'].hasError('required')
+                    ) {
+                        <small class="error-texto">
+                            El apellido es obligatorio
+                        </small>
+                    }
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Correo electrónico</label>
+
+                    <input
+                        pInputText
+                        formControlName="email"
+                        placeholder="correo@ejemplo.com"
+                    />
+
+                    @if (
+                        f['email'].touched &&
+                        f['email'].hasError('required')
+                    ) {
+                        <small class="error-texto">
+                            El correo es obligatorio
+                        </small>
+                    }
+
+                    @if (
+                        f['email'].touched &&
+                        f['email'].hasError('email')
+                    ) {
+                        <small class="error-texto">
+                            El formato del correo no es válido
+                        </small>
+                    }
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Cargo</label>
+
+                    <p-dropdown
+                        formControlName="cargo"
+                        [options]="cargos"
+                        optionLabel="label"
+                        optionValue="value"
+                        placeholder="Seleccione un cargo"
+                        styleClass="dropdown-full">
+                    </p-dropdown>
+
+                    @if (
+                        f['cargo'].touched &&
+                        f['cargo'].hasError('required')
+                    ) {
+                        <small class="error-texto">
+                            El cargo es obligatorio
+                        </small>
+                    }
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Teléfono</label>
+
+                    <input
+                        pInputText
+                        formControlName="telefono"
+                        maxlength="20"
+                        placeholder="Ingrese el teléfono"
+                        (keypress)="soloNumeros($event)"
+                    />
+
+                    @if (
+                        f['telefono'].touched &&
+                        f['telefono'].hasError('required')
+                    ) {
+                        <small class="error-texto">
+                            El teléfono es obligatorio
+                        </small>
+                    }
+
+                    @if (
+                        f['telefono'].touched &&
+                        f['telefono'].hasError('pattern')
+                    ) {
+                        <small class="error-texto">
+                            Solo se permiten números
+                        </small>
+                    }
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Nombre de usuario</label>
+
+                    <input
+                        pInputText
+                        formControlName="nombre_usuario"
+                        placeholder="Ingrese el usuario"
+                    />
+
+                    @if (
+                        f['nombre_usuario'].touched &&
+                        f['nombre_usuario'].hasError('required')
+                    ) {
+                        <small class="error-texto">
+                            El nombre de usuario es obligatorio
+                        </small>
+                    }
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Contraseña</label>
+
+                    <p-password
+                        formControlName="contrasena"
+                        [feedback]="false"
+                        [toggleMask]="true"
+                        placeholder="Ingrese la contraseña"
+                        styleClass="password-full">
+                    </p-password>
+
+                    @if (
+                        f['contrasena'].touched &&
+                        f['contrasena'].hasError('required')
+                    ) {
+                        <small class="error-texto">
+                            La contraseña es obligatoria
+                        </small>
+                    }
+
+                    @if (
+                        f['contrasena'].touched &&
+                        f['contrasena'].hasError('minlength')
+                    ) {
+                        <small class="error-texto">
+                            La contraseña debe tener mínimo 6 caracteres
+                        </small>
+                    }
+
+                </div>
+
+            </div>
+
+            <button
+                pButton
+                type="submit"
+                class="boton-registrar"
+                [loading]="cargando">
+
+                Registrarse
+
+            </button>
+
+            <button
+                pButton
+                type="button"
+                severity="secondary"
+                routerLink="/login"
+                class="boton-volver">
+
+                Volver al inicio de sesión
+
+            </button>
+
+        </form>
+
+    </p-card>
+
+</div>

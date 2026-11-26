@@ -1,0 +1,125 @@
+<div class="login-container">
+
+    <div class="background-decoration"></div>
+
+    <p-card class="login-card">
+
+        <div class="header">
+
+            <div class="logo-circle">
+                <i class="pi pi-heart-fill"></i>
+            </div>
+
+            <h1>
+                Sistema de Gestión de Usuarios del Hospital
+            </h1>
+
+            <p>
+                Ingrese sus credenciales para acceder
+            </p>
+
+        </div>
+
+        @if (errorServidor) {
+
+            <p-message
+                severity="error"
+                [text]="errorServidor"
+                styleClass="mensaje-error">
+            </p-message>
+
+        }
+
+        <form
+            [formGroup]="formulario"
+            (ngSubmit)="iniciarSesion()"
+            class="formulario">
+
+            <div class="campo">
+
+                <label for="identificacion">
+                    Identificación
+                </label>
+
+                <input
+                    pInputText
+                    id="identificacion"
+                    formControlName="identificacion"
+                    placeholder="Ingrese su identificación"
+                    maxlength="20"
+                    autocomplete="username"
+                    (keypress)="soloNumeros($event)"
+                />
+
+                @if (
+                    identificacion?.touched &&
+                    identificacion?.hasError('required')
+                ) {
+                    <small class="error-texto">
+                        La identificación es obligatoria
+                    </small>
+                }
+
+                @if (
+                    identificacion?.touched &&
+                    identificacion?.hasError('pattern')
+                ) {
+                    <small class="error-texto">
+                        Solo se permiten números
+                    </small>
+                }
+
+            </div>
+
+            <div class="campo">
+
+                <label for="contrasena">
+                    Contraseña
+                </label>
+
+                <p-password
+                    inputId="contrasena"
+                    formControlName="contrasena"
+                    [feedback]="false"
+                    [toggleMask]="true"
+                    placeholder="Ingrese su contraseña"
+                    styleClass="password-full">
+                </p-password>
+
+                @if (
+                    contrasena?.touched &&
+                    contrasena?.hasError('required')
+                ) {
+                    <small class="error-texto">
+                        La contraseña es obligatoria
+                    </small>
+                }
+
+            </div>
+
+            <button
+                pButton
+                type="submit"
+                class="boton-ingresar"
+                [loading]="cargando">
+
+                Iniciar Sesión
+
+            </button>
+
+            <button
+                pButton
+                type="button"
+                severity="secondary"
+                class="boton-registro"
+                routerLink="/registro">
+
+                Crear una cuenta
+
+            </button>
+
+        </form>
+
+    </p-card>
+
+</div>

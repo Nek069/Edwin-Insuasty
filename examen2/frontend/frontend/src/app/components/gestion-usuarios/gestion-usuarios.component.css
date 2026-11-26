@@ -1,0 +1,218 @@
+:host {
+    display: block;
+    min-height: 100vh;
+}
+
+.pagina-container {
+    min-height: 100vh;
+    padding: 24px;
+    background:
+        linear-gradient(
+            135deg,
+            #dff7f4 0%,
+            #eef8ff 50%,
+            #d8f0ff 100%
+        );
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #0f172a;
+}
+
+.encabezado p {
+    margin-top: 6px;
+    color: #475569;
+}
+
+.acciones-header {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tabla-wrapper {
+    overflow-x: auto;
+}
+
+.loader-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.acciones {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+}
+
+.formulario-dialogo {
+    margin-top: 1rem;
+}
+
+.grid-formulario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.campo ::ng-deep .p-dropdown,
+.campo ::ng-deep .p-password,
+.campo ::ng-deep .p-password-input {
+    width: 100%;
+}
+
+.texto-ayuda {
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.acciones-dialogo {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+:host ::ng-deep .p-card {
+    border: none;
+    border-radius: 24px;
+}
+
+:host ::ng-deep .p-datatable {
+    min-width: 1150px;
+}
+
+:host ::ng-deep .p-datatable-thead > tr > th {
+    background: #eef6fc;
+    color: #0f172a;
+    font-weight: 700;
+    border-bottom: 1px solid #dbe2ea;
+    white-space: nowrap;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr:nth-child(even) {
+    background: #fafcff;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr:hover {
+    background: #f1f8ff;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr > td {
+    white-space: nowrap;
+}
+
+.acciones .p-button-info {
+    color: #0284c7;
+}
+
+.acciones .p-button-warning {
+    color: #d97706;
+}
+
+.acciones .p-button-danger {
+    color: #dc2626;
+}
+
+@media (max-width: 768px) {
+
+    .pagina-container {
+        padding: 12px;
+    }
+
+    .encabezado {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acciones-header {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .grid-formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones-dialogo {
+        flex-direction: column;
+    }
+
+    .encabezado h1 {
+        font-size: 1.5rem;
+    }
+}
+.columna-acciones {
+    position: sticky;
+    right: 0;
+    z-index: 10;
+    background: #eef6fc !important;
+    min-width: 140px;
+}
+
+.acciones-fijas {
+    position: sticky;
+    right: 0;
+    z-index: 5;
+    background: white;
+    min-width: 140px;
+}
+
+.acciones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.acciones button {
+    width: 34px;
+    height: 34px;
+}
+
+:host ::ng-deep .p-button-info {
+    color: #0284c7;
+}
+
+:host ::ng-deep .p-button-warn {
+    color: #d97706;
+}
+
+:host ::ng-deep .p-button-success {
+    color: #16a34a;
+}
+
+:host ::ng-deep .p-button-danger {
+    color: #dc2626;
+}
+
+:host ::ng-deep .p-datatable-wrapper {
+    overflow-x: auto;
+}
+
+:host ::ng-deep .p-datatable {
+    min-width: 1200px;
+}

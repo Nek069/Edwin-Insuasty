@@ -1,0 +1,139 @@
+:host {
+    display: block;
+    min-height: 100vh;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            135deg,
+            #dff7f4 0%,
+            #eef8ff 50%,
+            #d8f0ff 100%
+        );
+}
+
+.background-decoration {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: rgba(20, 184, 166, 0.12);
+    top: -120px;
+    right: -120px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    z-index: 2;
+}
+
+.login-card ::ng-deep .p-card {
+    border-radius: 24px;
+    border: none;
+    overflow: hidden;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo-circle {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(
+            135deg,
+            #0ea5e9,
+            #14b8a6
+        );
+}
+
+.logo-circle i {
+    font-size: 2rem;
+    color: white;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    color: #0f172a;
+}
+
+.header p {
+    margin-top: 10px;
+    color: #64748b;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.password-full {
+    width: 100%;
+}
+
+.password-full ::ng-deep .p-password {
+    width: 100%;
+}
+
+.password-full ::ng-deep .p-password-input {
+    width: 100%;
+}
+
+.mensaje-error {
+    margin-bottom: 1rem;
+}
+
+.boton-ingresar {
+    width: 100%;
+}
+
+.boton-ingresar,
+.boton-ingresar ::ng-deep button {
+    background: #0ea5e9;
+    border-color: #0ea5e9;
+}
+
+.boton-registro {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+
+    .login-container {
+        padding: 16px;
+    }
+
+    .header h1 {
+        font-size: 1.25rem;
+    }
+}
